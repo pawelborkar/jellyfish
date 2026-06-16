@@ -1,0 +1,38 @@
+# JellyFish Theme for Alacritty
+# Author: Pawel Borkar
+# Repository: https://github.com/pawelborkar/vscode-jellyfish
+# Paste this into your alacritty.toml, or import it with:
+#   [general]
+#   import = ["~/.config/alacritty/themes/jellyfish.toml"]
+
+[colors.primary]
+background = "#00002c"
+foreground = "#FF92A5"
+
+[colors.cursor]
+text   = "#00002c"
+cursor = "#00f7ff"
+
+[colors.selection]
+text       = "#00002c"
+background = "#8bb4be"
+
+[colors.normal]
+black   = "#00002c"
+red     = "#ff0062"
+green   = "#00ff55"
+yellow  = "#ffd900"
+blue    = "#829fff"
+magenta = "#FA1F6C"
+cyan    = "#00ffff"
+white   = "#9b9b9b"
+
+[colors.bright]
+black   = "#3a3a5c"
+red     = "#FF5370"
+green   = "#00ffb3"
+yellow  = "#eeff00"
+blue    = "#00d9ff"
+magenta = "#ff0080"
+cyan    = "#00f7ff"
+white   = "#ffffff"

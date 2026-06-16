@@ -1,0 +1,23 @@
+{
+  "name": "JellyFish",
+  "background": "#00002c",
+  "foreground": "#FF92A5",
+  "cursorColor": "#00f7ff",
+  "selectionBackground": "#8bb4be",
+  "black": "#00002c",
+  "red": "#ff0062",
+  "green": "#00ff55",
+  "yellow": "#ffd900",
+  "blue": "#829fff",
+  "purple": "#FA1F6C",
+  "cyan": "#00ffff",
+  "white": "#9b9b9b",
+  "brightBlack": "#3a3a5c",
+  "brightRed": "#FF5370",
+  "brightGreen": "#00ffb3",
+  "brightYellow": "#eeff00",
+  "brightBlue": "#00d9ff",
+  "brightPurple": "#ff0080",
+  "brightCyan": "#00f7ff",
+  "brightWhite": "#ffffff"
+}
