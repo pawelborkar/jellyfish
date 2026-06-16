@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="favGrad" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#00ffff" />
+      <stop offset="70%" stop-color="#ff0080" />
+      <stop offset="100%" stop-color="#00002c" />
+    </radialGradient>
+  </defs>
+  <path d="M30 50 C 30 20, 70 20, 70 50 C 70 55, 60 52, 50 55 C 40 52, 30 55, 30 50 Z" fill="url(#favGrad)" />
+  <circle cx="43" cy="45" r="3" fill="#ffffff" />
+  <circle cx="57" cy="45" r="3" fill="#ffffff" />
+</svg>

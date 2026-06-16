@@ -1,0 +1,17 @@
+{
+  "name": "jellyfish-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/google-sans-flex": "^5.2.3",
+    "@fontsource/google-sans-code": "^5.2.4",
+    "astro": "^4.10.2"
+  }
+}

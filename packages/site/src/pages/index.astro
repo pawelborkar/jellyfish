@@ -1,0 +1,893 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Code } from 'astro/components';
+import { jellyfishShikiTheme } from '../utils/theme.js';
+import palette from '../../../core/palette.json';
+
+const jsCode = `import { Jellyfish } from 'deep-ocean';
+
+// Bioluminescent class representing our deep-sea friend
+export class FloatingJelly extends Jellyfish {
+  constructor(
+    public depth: number,
+    private glowColor: string = '#00ffff'
+  ) {
+    super();
+  }
+
+  public pulse(): void {
+    console.log(\`Pulsing at \${this.depth}m in \${this.glowColor}!\`);
+  }
+}
+
+const jelly = new FloatingJelly(2400, 'neon-pink');
+jelly.pulse();`;
+
+const rustCode = `#[derive(Debug)]
+pub struct FloatingJelly {
+    pub depth: u32,
+    pub glow_color: String,
+}
+
+impl FloatingJelly {
+    pub fn new(depth: u32) -> Self {
+        Self {
+            depth,
+            glow_color: String::from("#00ffff"),
+        }
+    }
+
+    pub fn pulse(&self) {
+        println!(
+            "Pulsing at {}m deep with glow color {}!",
+            self.depth, self.glow_color
+        );
+    }
+}`;
+
+const pythonCode = `def bioluminescent_pulse(depth: int, color: str = "cyan") -> str:
+    """Calculate the light intensity of the jellyfish pulse."""
+    intensity = depth * 12.5
+    print(f"Bioluminescent pulse detected: {intensity}lm in {color}!")
+    return f"Intensity: {intensity}lm"
+
+jelly = bioluminescent_pulse(1500, "neon-pink")`;
+
+const htmlCode = `<div class="jellyfish-glow">
+  <header class="aquatic-header">
+    <h1>Bioluminescent Depth</h1>
+    <p>Theme preview active.</p>
+  </header>
+  <style>
+    .jellyfish-glow {
+      background: #00002c;
+      color: #00ffff;
+      box-shadow: 0 0 20px #ff0080;
+    }
+  </style>
+</div>`;
+
+const goCode = `package main
+
+import "fmt"
+
+type FloatingJelly struct {
+	Depth     int
+	GlowColor string
+}
+
+func (j FloatingJelly) Pulse() {
+	fmt.Printf("Pulsing at %dm in %s!\\n", j.Depth, j.GlowColor)
+}
+
+func main() {
+	jelly := FloatingJelly{Depth: 2400, GlowColor: "neon-pink"}
+	jelly.Pulse()
+}`;
+
+const cssCode = `.jellyfish-glow {
+  background: #00002c;
+  color: #00ffff;
+  box-shadow: 0 0 20px #ff0080;
+  transition: all 0.3s ease-in-out;
+}
+
+.jellyfish-glow:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 30px #00ffff);
+}`;
+
+// Hex colors from the palette to display in the palette section
+const paletteColors = [
+  { name: 'Deep Background', hex: palette.ui.bg.deep, description: 'Editor canvas color' },
+  { name: 'Overlay Background', hex: palette.ui.bg.overlay, description: 'Sidebar and headers' },
+  { name: 'Neon Cyan', hex: palette.ui.accent.cyan, description: 'Functions and operators' },
+  { name: 'Neon Pink', hex: palette.ui.accent.pink, description: 'Keywords and storage modifiers' },
+  { name: 'Neon Yellow', hex: palette.ui.accent.yellow, description: 'Strings and secondary elements' },
+  { name: 'Neon Orange', hex: palette.ui.accent.orange, description: 'Constants and numbers' },
+  { name: 'Neon Green', hex: palette.ui.accent.green, description: 'Git addition & call operations' },
+  { name: 'Soft Purple', hex: palette.ui.accent.purple, description: 'Decorators and identifiers' },
+];
+
+const installPlatforms = [
+  {
+    name: 'Neovim',
+    icon: '⚡',
+    command: '{\n  "pawelborkar/jellyfish.nvim",\n  config = function() vim.cmd("colorscheme jellyfish") end\n}',
+    lang: 'lua'
+  },
+  {
+    name: 'Helix',
+    icon: '🧬',
+    command: 'theme = "jellyfish"',
+    lang: 'toml'
+  },
+  {
+    name: 'Starship',
+    icon: '🚀',
+    command: 'cp packages/starship/jellyfish.toml ~/.config/starship.toml',
+    lang: 'bash'
+  },
+  {
+    name: 'Alacritty',
+    icon: '💻',
+    command: '[general]\nimport = ["~/.config/alacritty/themes/jellyfish.toml"]',
+    lang: 'toml'
+  },
+  {
+    name: 'Ghostty',
+    icon: '👻',
+    command: '# Copy packages/terminal/ghostty to ~/.config/ghostty/themes/jellyfish\ntheme = jellyfish',
+    lang: 'config'
+  },
+  {
+    name: 'Kitty',
+    icon: '🐈',
+    command: '# Copy packages/terminal/kitty.conf to ~/.config/kitty/jellyfish.conf\ninclude jellyfish.conf',
+    lang: 'config'
+  },
+  {
+    name: 'WezTerm',
+    icon: '🔋',
+    command: '-- Copy packages/terminal/wezterm.lua to ~/.config/wezterm/jellyfish.lua\nlocal jellyfish = require("jellyfish")\nconfig.colors = jellyfish.colors\nconfig.window_frame = jellyfish.window_frame',
+    lang: 'lua'
+  },
+  {
+    name: 'Tmux',
+    icon: '🐚',
+    command: '# Append packages/terminal/tmux.conf to your ~/.tmux.conf\nsource-file ~/.config/tmux/jellyfish.tmux',
+    lang: 'tmux'
+  }
+];
+---
+
+<Layout>
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="hero-container">
+      <div class="floating-jelly jellyfish-logo-wrapper animate-fade-up">
+        <!-- SVG Jellyfish logo -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="jellyfish-logo">
+          <defs>
+            <radialGradient id="jellyGrad" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#00ffff" stop-opacity="1" />
+              <stop offset="60%" stop-color="#ff0080" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#00002c" stop-opacity="0.2" />
+            </radialGradient>
+            <radialGradient id="orbGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00ffff" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#00002c" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00ffff" />
+              <stop offset="100%" stop-color="#ff0080" />
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+            <filter id="strongGlow">
+              <feGaussianBlur stdDeviation="6" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          
+          <!-- Glowing background orb -->
+          <circle cx="50" cy="50" r="45" fill="url(#orbGrad)" filter="url(#strongGlow)" />
+
+          <!-- Tentacles -->
+          <path d="M40 55 C 38 70, 48 85, 45 95 C 43 85, 30 70, 35 55" fill="none" stroke="url(#glowGrad)" stroke-width="1.5" opacity="0.8" />
+          <path d="M48 55 C 46 75, 54 85, 50 98 C 47 85, 38 75, 43 55" fill="none" stroke="url(#glowGrad)" stroke-width="1.5" opacity="0.9" />
+          <path d="M55 55 C 57 72, 45 88, 55 96 C 48 88, 62 72, 52 55" fill="none" stroke="url(#glowGrad)" stroke-width="1.5" opacity="0.9" />
+          <path d="M62 55 C 65 70, 52 82, 60 93 C 58 82, 72 70, 60 55" fill="none" stroke="url(#glowGrad)" stroke-width="1.5" opacity="0.8" />
+          
+          <!-- Outer tentacles/strings -->
+          <path d="M30 52 C 20 65, 35 80, 25 90" fill="none" stroke="#ff0080" stroke-width="1" opacity="0.6" />
+          <path d="M70 52 C 80 65, 65 80, 75 90" fill="none" stroke="#ff0080" stroke-width="1" opacity="0.6" />
+
+          <!-- Body -->
+          <path d="M30 50 C 30 25, 70 25, 70 50 C 70 55, 60 52, 50 55 C 40 52, 30 55, 30 50 Z" fill="url(#jellyGrad)" filter="url(#glow)" />
+          
+          <!-- Eyes/Inner light -->
+          <circle cx="43" cy="45" r="1.5" fill="#ffffff" opacity="0.8" />
+          <circle cx="57" cy="45" r="1.5" fill="#ffffff" opacity="0.8" />
+        </svg>
+      </div>
+
+      <h1 class="hero-title animate-fade-up delay-1">
+        <span class="gradient-text">JellyFish</span>
+      </h1>
+      <p class="hero-subtitle animate-fade-up delay-2">
+        A deep-ocean dark theme with bioluminescent accents for developers.
+      </p>
+
+      <div class="hero-buttons animate-fade-up delay-3">
+        <a href="#install" class="btn btn-primary glow-btn">
+          Install Theme
+        </a>
+        <a href="https://github.com/pawelborkar/jellyfish-theme" target="_blank" rel="noopener noreferrer" class="btn btn-secondary glow-btn">
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="trust-bar animate-fade-up delay-4">
+        <p>Supported on 8+ Platforms including:</p>
+        <div class="trust-icons">
+          <span>⚡ Neovim</span>
+          <span>🚀 Starship</span>
+          <span>💻 Alacritty</span>
+          <span>👻 Ghostty</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-sections">
+    <!-- Live Preview Section -->
+    <section id="preview" class="section-container">
+      <h2 class="section-title">Visual Showcase</h2>
+      <p class="section-description">
+        Witness JellyFish syntax highlighting across multiple programming languages.
+      </p>
+
+      <div class="editor-frame glass-panel">
+        <!-- Mock Titlebar -->
+        <div class="editor-header">
+          <div class="window-controls">
+            <span class="control close"></span>
+            <span class="control minimize"></span>
+            <span class="control expand"></span>
+          </div>
+          <div class="tab-selectors" role="tablist">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-lang="typescript">index.ts</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lang="rust">main.rs</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lang="go">main.go</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lang="python">pulse.py</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lang="html">index.html</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lang="css">styles.css</button>
+          </div>
+        </div>
+
+        <!-- Editor Content (Astro highlighters) -->
+          <div class="code-container active" data-lang="typescript">
+            <Code code={jsCode} lang="typescript" theme={jellyfishShikiTheme} />
+          </div>
+          <div class="code-container" data-lang="rust">
+            <Code code={rustCode} lang="rust" theme={jellyfishShikiTheme} />
+          </div>
+          <div class="code-container" data-lang="go">
+            <Code code={goCode} lang="go" theme={jellyfishShikiTheme} />
+          </div>
+          <div class="code-container" data-lang="python">
+            <Code code={pythonCode} lang="python" theme={jellyfishShikiTheme} />
+          </div>
+          <div class="code-container" data-lang="html">
+            <Code code={htmlCode} lang="html" theme={jellyfishShikiTheme} />
+          </div>
+          <div class="code-container" data-lang="css">
+            <Code code={cssCode} lang="css" theme={jellyfishShikiTheme} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Palette Section -->
+    <section id="palette" class="section-container">
+      <h2 class="section-title">The Bioluminescent Palette</h2>
+      <p class="section-description">
+        Curated colors matching the organic, deep-sea theme. Click a card to copy its Hex code.
+      </p>
+
+      <div class="palette-grid">
+        {paletteColors.map((color) => (
+          <button class="palette-card glass-panel" data-hex={color.hex}>
+            <div class="color-preview" style={`background-color: ${color.hex}; box-shadow: 0 0 15px ${color.hex}50;`}></div>
+            <div class="color-info">
+              <span class="color-name">{color.name}</span>
+              <span class="color-hex">{color.hex}</span>
+              <span class="color-desc">{color.description}</span>
+            </div>
+            <span class="copy-badge">Copy</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Installation Section -->
+    <section id="install" class="section-container">
+      <h2 class="section-title">Bring it to Your Environment</h2>
+      <p class="section-description">
+        Deploy JellyFish color schemes to your favorite editors and terminals.
+      </p>
+
+      <div class="install-grid">
+        {installPlatforms.map((platform) => (
+          <div class="install-card glass-panel">
+            <div class="install-card-header">
+              <span class="platform-icon">{platform.icon}</span>
+              <h3>{platform.name}</h3>
+            </div>
+            <div class="command-box">
+              <pre><code>{platform.command}</code></pre>
+              <button class="btn-copy-cmd" data-cmd={platform.command}>Copy</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Created with  by <a href="https://github.com/PawelBorkar" target="_blank" rel="noopener noreferrer">Pawel Borkar</a>.</p>
+    <p class="footer-subtext">Released under the Apache 2.0 License. Powered by Astro.</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="copy-toast" class="toast hidden">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M20 6L9 17l-5-5"/></svg>
+    <span>Copied to clipboard!</span>
+  </div>
+
+  <!-- Page Interactivity Scripts -->
+  <script>
+    // Tab switching logic
+    const tabs = document.querySelectorAll('.tab-btn');
+    const containers = document.querySelectorAll('.code-container');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active from all tabs
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        // Add active to current
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        // Hide all code blocks
+        containers.forEach(container => container.classList.remove('active'));
+
+        // Show active code block
+        const lang = tab.getAttribute('data-lang');
+        const targetContainer = document.querySelector(`.code-container[data-lang="${lang}"]`);
+        if (targetContainer) {
+          targetContainer.classList.add('active');
+        }
+      });
+    });
+
+    // Copy to clipboard notification helper
+    const toast = document.getElementById('copy-toast');
+    function showToast() {
+      toast.classList.remove('hidden');
+      toast.classList.add('visible');
+      setTimeout(() => {
+        toast.classList.remove('visible');
+        toast.classList.add('hidden');
+      }, 2000);
+    }
+
+    // Palette card copy to clipboard
+    const paletteCards = document.querySelectorAll('.palette-card');
+    paletteCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const hex = card.getAttribute('data-hex');
+        if (hex) {
+          navigator.clipboard.writeText(hex).then(() => {
+            showToast();
+          });
+        }
+      });
+    });
+
+    // Command box copy to clipboard
+    const copyCmdBtns = document.querySelectorAll('.btn-copy-cmd');
+    copyCmdBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cmd = btn.getAttribute('data-cmd');
+        if (cmd) {
+          navigator.clipboard.writeText(cmd).then(() => {
+            showToast();
+          });
+        }
+      });
+    });
+  </script>
+</Layout>
+
+<style>
+  /* Hero Section */
+  .hero-section {
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .jellyfish-logo-wrapper {
+    width: 140px;
+    height: 140px;
+    margin-bottom: 2rem;
+  }
+
+  .jellyfish-logo {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-title {
+    font-size: 4.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--pink) 50%, var(--yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.35));
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--fg-muted);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--grad-primary);
+    color: var(--bg-deep);
+    box-shadow: 0 4px 20px rgba(0, 255, 255, 0.4);
+    border: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 255, 255, 0.6);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--fg-base);
+    border: 1px solid var(--fg-muted);
+    margin-left: 1rem;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--fg-base);
+    transform: translateY(-2px);
+  }
+
+  /* Content Layout */
+  .content-sections {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-container {
+    padding: 5rem 0;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-description {
+    text-align: center;
+    color: var(--fg-muted);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+  }
+
+  /* Trust Bar */
+  .trust-bar {
+    margin-top: 3rem;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+  .trust-icons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .trust-icons span {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .trust-icons span:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* Editor Showcase Frame */
+  .editor-frame {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .editor-header {
+    background: rgba(10, 0, 37, 0.8);
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .window-controls {
+    display: flex;
+    gap: 0.4rem;
+    margin-right: 2rem;
+  }
+
+  .control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .close { background: #FF5F56; }
+  .minimize { background: #FFBD2E; }
+  .expand { background: #27C93F; }
+
+  .tab-selectors {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--fg-muted);
+    font-family: 'Google Sans Flex Variable', 'Inter', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--bg-deep);
+    color: var(--cyan);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+  }
+
+  .tab-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--fg-base);
+  }
+
+  .editor-content {
+    background: var(--bg-deep);
+    padding: 1.5rem;
+    overflow-x: auto;
+  }
+
+  .code-container {
+    display: none;
+  }
+
+  .code-container.active {
+    display: block;
+  }
+
+  /* Code component style override */
+  .code-container :global(pre) {
+    background-color: transparent !important;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* Palette Grid (Bento Box) */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(140px, auto);
+    gap: 1.5rem;
+  }
+
+  .palette-card {
+    padding: 1.2rem;
+    border: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  /* Make first two items span 2 columns to create Bento effect */
+  .palette-card:nth-child(1),
+  .palette-card:nth-child(2) {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .palette-card:nth-child(1) .color-preview,
+  .palette-card:nth-child(2) .color-preview {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 0;
+    margin-right: 1.5rem;
+    border-radius: 50%;
+  }
+
+  .color-preview {
+    width: 100%;
+    height: 60px;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .palette-card:hover .color-preview {
+    transform: scale(1.05);
+  }
+
+  .color-info {
+    width: 100%;
+  }
+
+  .color-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .color-hex {
+    font-family: 'Google Sans Code', 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: var(--cyan);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .color-desc {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+
+  .copy-badge {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    background: var(--bg-widget);
+    color: var(--fg-base);
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.2s, background-color 0.2s;
+  }
+
+  .palette-card:hover .copy-badge {
+    opacity: 1;
+  }
+
+  .palette-card:hover {
+    border-color: rgba(0, 255, 255, 0.4);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.1);
+    transform: translateY(-4px);
+  }
+
+  /* Installation Cards */
+  .install-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .install-card {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .install-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .platform-icon {
+    font-size: 1.2rem;
+  }
+
+  .command-box {
+    background: transparent;
+    padding: 1.5rem;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .command-box pre {
+    margin: 0;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    max-width: 80%;
+  }
+
+  .btn-copy-cmd {
+    background: var(--bg-widget);
+    border: 1px solid var(--glass-border);
+    color: var(--fg-base);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background-color 0.2s;
+  }
+
+  .btn-copy-cmd:hover {
+    background: var(--pink);
+    border-color: var(--pink);
+  }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--glass-border);
+    margin-top: 4rem;
+    color: var(--fg-muted);
+  }
+
+  .site-footer a {
+    color: var(--cyan);
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-subtext {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--bg-darker);
+    border: 1px solid var(--glass-border);
+    color: var(--fg-base);
+    font-weight: 500;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    z-index: 1000;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .toast svg {
+    color: var(--green);
+  }
+
+  .toast.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+  }
+
+  .toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive styling */
+  @media (max-width: 900px) {
+    .palette-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .palette-card:nth-child(1),
+    .palette-card:nth-child(2) {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 3rem;
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+    }
+    .tab-selectors {
+      display: none; /* Hide code selector tabs on small screens for simplicity */
+    }
+    .btn-secondary {
+      margin-left: 0;
+      margin-top: 1rem;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+    }
+    .palette-grid {
+      grid-template-columns: 1fr;
+    }
+    .palette-card:nth-child(1),
+    .palette-card:nth-child(2) {
+      grid-column: span 1;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .palette-card:nth-child(1) .color-preview,
+    .palette-card:nth-child(2) .color-preview {
+      width: 100%;
+      height: 60px;
+      border-radius: 12px;
+      margin-right: 0;
+      margin-bottom: 1rem;
+    }
+  }
+</style>

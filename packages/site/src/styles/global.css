@@ -1,0 +1,232 @@
+
+:root {
+  /* Core Theme Colors */
+  --bg-deep: #00002c;
+  --bg-darker: #0a0025;
+  --bg-dark: #0f0021;
+  --bg-widget: #28002b;
+  --bg-overlay: #010033;
+
+  --fg-base: #ffffff;
+  --fg-muted: #9b9b9b;
+  --fg-subtle: #a1a1a1;
+
+  --cyan: #00ffff;
+  --cyan-alt: #00f7ff;
+  --cyan-link: #00d9ff;
+  --pink: #ff0080;
+  --pink-alt: #FA1F6C;
+  --yellow: #ffd900;
+  --yellow-alt: #eeff00;
+  --orange: #ff7e34;
+  --green: #00ff55;
+  --red: #ff0000;
+  --purple: #C792EA;
+
+  --selection: rgba(255, 0, 128, 0.36);
+  --cursor: #00f7ff;
+  --border: rgba(0, 0, 0, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, var(--cyan) 0%, var(--pink) 100%);
+  --grad-neon-pink: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+  --grad-neon-cyan: linear-gradient(135deg, var(--cyan-link) 0%, var(--green) 100%);
+  --grad-dark: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-deep) 100%);
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'Google Sans Flex Variable', 'Inter', sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--fg-base);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  background: radial-gradient(circle at 50% -20%, #15003b 0%, var(--bg-deep) 70%);
+}
+
+/* Background Effects */
+.bg-glow-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-glow-blob {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(160px);
+  opacity: 0.15;
+  animation: floatBlob 20s infinite alternate ease-in-out;
+}
+
+.bg-glow-blob-1 {
+  background: var(--pink);
+  top: -100px;
+  left: -200px;
+}
+
+.bg-glow-blob-2 {
+  background: var(--cyan);
+  top: 40%;
+  right: -250px;
+  animation-delay: -5s;
+}
+
+.bg-glow-blob-3 {
+  background: var(--purple);
+  bottom: -100px;
+  left: 30%;
+  animation-delay: -10s;
+}
+
+/* Grid overlay */
+.bg-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Google Sans Flex Variable', 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-widget);
+  border-radius: 5px;
+  border: 2px solid var(--bg-darker);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink);
+}
+
+/* Utilities */
+.text-glow-cyan {
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.2);
+}
+
+.text-glow-pink {
+  text-shadow: 0 0 20px rgba(255, 0, 128, 0.5), 0 0 40px rgba(255, 0, 128, 0.2);
+}
+
+.glow-btn {
+  position: relative;
+  overflow: hidden;
+}
+.glow-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.glow-btn:hover::after {
+  opacity: 1;
+}
+
+/* Glassmorphism Card */
+.glass-panel {
+  background: rgba(10, 0, 37, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 255, 255, 0.05);
+}
+
+/* Code components */
+code, pre {
+  font-family: 'Google Sans Code', 'Fira Code', monospace;
+}
+
+/* Animations */
+@keyframes floatBlob {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(80px, 50px) scale(1.1);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+@keyframes floatJelly {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+.floating-jelly {
+  animation: floatJelly 6s infinite ease-in-out;
+}
