@@ -49,6 +49,11 @@ jobs:
         run: bun run build
         working-directory: packages/site
 
+      - name: Delete old artifacts
+        uses: geekyeggo/delete-artifact@v2
+        with:
+          name: github-pages
+
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
