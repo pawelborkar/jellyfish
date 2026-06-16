@@ -1,0 +1,70 @@
+# JellyFish Theme for Helix
+# Author: Pawel Borkar
+# Repository: https://github.com/pawelborkar/vscode-jellyfish
+# Installation: copy to ~/.config/helix/themes/jellyfish.toml
+# Then set in config.toml: theme = "jellyfish"
+
+"ui.background"            = { bg = "#00002c" }
+"ui.text"                  = { fg = "#ffffff" }
+"ui.text.focus"            = { fg = "#ffd900", modifiers = ["bold"] }
+"ui.linenr"                = { fg = "#868686" }
+"ui.linenr.selected"       = { fg = "#ffffff", modifiers = ["bold"] }
+"ui.statusline"            = { fg = "#a1a1a1", bg = "#0a0025" }
+"ui.statusline.active"     = { fg = "#ffffff", bg = "#0f0021" }
+"ui.statusline.inactive"   = { fg = "#9b9b9b", bg = "#0f0021" }
+"ui.cursor"                = { bg = "#00f7ff", fg = "#00002c" }
+"ui.cursor.match"          = { bg = "#8d8d8d62" }
+"ui.selection"             = { bg = "#ff00885d" }
+"ui.menu"                  = { fg = "#ffffff", bg = "#28002b" }
+"ui.menu.selected"         = { fg = "#ffd900", bg = "#0f0021", modifiers = ["bold"] }
+"ui.popup"                 = { bg = "#28002b" }
+"ui.window"                = { fg = "#ff0080" }
+"ui.help"                  = { fg = "#ffffff", bg = "#28002b" }
+
+"diagnostic.error"         = { underline = { color = "#FF5370", style = "curl" } }
+"diagnostic.warning"       = { underline = { color = "#ff7e34", style = "curl" } }
+"diagnostic.info"          = { underline = { color = "#00ffff", style = "curl" } }
+
+"comment"                  = { fg = "#838383", modifiers = ["italic"] }
+"variable"                 = { fg = "#EEFFFF" }
+"variable.builtin"         = { fg = "#FF5370", modifiers = ["italic"] }
+"variable.parameter"       = { fg = "#ff7e34" }
+"constant"                 = { fg = "#ff7e34" }
+"constant.numeric"         = { fg = "#ff7e34" }
+"constant.builtin"         = { fg = "#ff7e34" }
+"string"                   = { fg = "#eeff00" }
+"string.special"           = { fg = "#fa71ff" }
+"string.regexp"            = { fg = "#89DDFF" }
+"escape"                   = { fg = "#89DDFF" }
+"attribute"                = { fg = "#00fff2" }
+"type"                     = { fg = "#FFCB6B" }
+"type.builtin"             = { fg = "#F0B565" }
+"constructor"              = { fg = "#FFCB6B" }
+"function"                 = { fg = "#00ffff" }
+"function.builtin"         = { fg = "#00ffff" }
+"function.method"          = { fg = "#00ffff" }
+"function.macro"           = { fg = "#fa71ff" }
+"keyword"                  = { fg = "#ff0062" }
+"keyword.control"          = { fg = "#ff0062" }
+"keyword.operator"         = { fg = "#ffffff" }
+"operator"                 = { fg = "#ffffff" }
+"punctuation"              = { fg = "#ffffff" }
+"punctuation.delimiter"    = { fg = "#ffffff" }
+"punctuation.bracket"      = { fg = "#ffffff" }
+"tag"                      = { fg = "#ff0077" }
+"namespace"                = { fg = "#FFCB6B" }
+"label"                    = { fg = "#fd0076" }
+"invalid"                  = { fg = "#FF5370" }
+"special"                  = { fg = "#fa71ff" }
+
+"markup.heading"           = { fg = "#ff0062", modifiers = ["bold"] }
+"markup.bold"              = { modifiers = ["bold"] }
+"markup.italic"            = { modifiers = ["italic"] }
+"markup.link.url"          = { fg = "#00d9ff", modifiers = ["underlined"] }
+"markup.link.text"         = { fg = "#fd0076" }
+"markup.raw"               = { fg = "#eeff00" }
+"markup.list"              = { fg = "#EEFFFF" }
+
+"diff.plus"                = { fg = "#00ff22" }
+"diff.minus"               = { fg = "#ff0000" }
+"diff.delta"               = { fg = "#fbff02" }
