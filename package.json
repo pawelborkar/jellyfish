@@ -1,0 +1,24 @@
+{
+  "name": "jellyfish-theme",
+  "version": "1.0.0",
+  "description": "JellyFish — a dark color theme for every editor and terminal",
+  "type": "module",
+  "author": "Pawel Borkar <https://github.com/PawelBorkar>",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/pawelborkar/jellyfish-theme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pawelborkar/jellyfish-theme"
+  },
+  "scripts": {
+    "build":          "node scripts/build.js",
+    "build:sublime":  "node scripts/build.js sublime",
+    "build:terminal": "node scripts/build.js windows-terminal iterm2 alacritty kitty wezterm",
+    "build:neovim":   "node scripts/build.js neovim",
+    "build:helix":    "node scripts/build.js helix",
+    "build:starship": "node scripts/build.js starship",
+    "list":           "node scripts/build.js --list",
+    "dev:site":       "cd packages/site && bun run dev",
+    "build:site":     "cd packages/site && bun run build"
+  }
+}
