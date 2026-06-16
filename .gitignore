@@ -1,0 +1,3 @@
+node_modules/
+packages/site/.astro
+packages/site/dist
