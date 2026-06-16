@@ -1,0 +1,111 @@
+{
+  "$schema": "./palette.schema.json",
+  "name": "JellyFish",
+  "version": "1.0.0",
+  "type": "dark",
+  "author": "Pawel Borkar",
+  "repository": "https://github.com/pawelborkar/vscode-jellyfish",
+  "license": "Apache-2.0",
+
+  "ui": {
+    "bg": {
+      "deep":    "#00002c",
+      "darker":  "#0a0025",
+      "dark":    "#0f0021",
+      "widget":  "#28002b",
+      "overlay": "#010033"
+    },
+    "fg": {
+      "base":    "#ffffff",
+      "muted":   "#9b9b9b",
+      "subtle":  "#a1a1a1"
+    },
+    "accent": {
+      "cyan":      "#00ffff",
+      "cyanAlt":   "#00f7ff",
+      "cyanLink":  "#00d9ff",
+      "pink":      "#ff0080",
+      "pinkAlt":   "#FA1F6C",
+      "yellow":    "#ffd900",
+      "yellowAlt": "#eeff00",
+      "orange":    "#ff7e34",
+      "green":     "#00ff55",
+      "red":       "#ff0000",
+      "purple":    "#C792EA"
+    },
+    "line": {
+      "number":       "#8686867c",
+      "numberActive": "#ffffffb2"
+    },
+    "selection": {
+      "background": "#ff00885d",
+      "highlight":  "#8d8d8d62"
+    },
+    "cursor": "#00f7ff",
+    "border": "#00000059"
+  },
+
+  "syntax": {
+    "comment":   "#838383",
+    "variable":  "#EEFFFF",
+    "string":    "#eeff00",
+    "number":    "#ff7e34",
+    "constant":  "#ff7e34",
+    "keyword":   "#ff0062",
+    "operator":  "#ffffff",
+    "tag":       "#ff0077",
+    "function":  "#00ffff",
+    "method":    "#00ffff",
+    "call":      "#20dd20",
+    "class":     "#FFCB6B",
+    "type":      "#F0B565",
+    "attribute": "#00fff2",
+    "property":  "#ffffff",
+    "parameter": "#ff7e34",
+    "invalid":   "#FF5370",
+    "regexp":    "#89DDFF",
+    "escape":    "#89DDFF",
+    "special":   "#fa71ff",
+    "pink":      "#fd0076",
+    "highlight": "#fdff82",
+    "purple":    "#C792EA",
+    "salmon":    "#f07178",
+    "blue":      "#82AAFF",
+    "jsonL0":    "#C792EA",
+    "jsonL1":    "#FFCB6B",
+    "jsonL2":    "#F78C6C",
+    "jsonL3":    "#FF5370"
+  },
+
+  "terminal": {
+    "ansi": {
+      "black":         "#00002c",
+      "red":           "#ff0062",
+      "green":         "#00ff55",
+      "yellow":        "#ffd900",
+      "blue":          "#829fff",
+      "magenta":       "#FA1F6C",
+      "cyan":          "#00ffff",
+      "white":         "#9b9b9b",
+      "brightBlack":   "#3a3a5c",
+      "brightRed":     "#FF5370",
+      "brightGreen":   "#00ffb3",
+      "brightYellow":  "#eeff00",
+      "brightBlue":    "#00d9ff",
+      "brightMagenta": "#ff0080",
+      "brightCyan":    "#00f7ff",
+      "brightWhite":   "#ffffff"
+    },
+    "foreground": "#FF92A5",
+    "background": "#00002c",
+    "cursor":     "#00f7ff",
+    "selection":  "#8bb4be5d"
+  },
+
+  "git": {
+    "added":    "#00ff22",
+    "modified": "#fbff02",
+    "deleted":  "#ff0000",
+    "untracked":"#00ffffd5"
+  }
+}
