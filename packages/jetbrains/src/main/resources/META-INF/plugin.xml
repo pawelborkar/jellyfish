@@ -1,0 +1,39 @@
+<idea-plugin>
+  <id>com.pawelborkar.jellyfish</id>
+  <name>JellyFish Theme</name>
+  <version>1.0.0</version>
+
+  <vendor email="pawelborkar@gmail.com" url="https://github.com/pawelborkar/jellyfish-theme">
+    Pawel Borkar
+  </vendor>
+
+  <description><![CDATA[
+    <h2>🪼 JellyFish Theme</h2>
+    <p>A deep-ocean dark theme with vibrant neon accents — cyan functions, electric pink keywords,
+    neon yellow strings, and rich deep-navy backgrounds that feel like the bottom of the ocean.</p>
+    <p>915K+ installs on VS Code. Now available for JetBrains IDEs.</p>
+    <ul>
+      <li>Deep navy editor background (#00002c)</li>
+      <li>Neon cyan functions &amp; activity bar (#00ffff)</li>
+      <li>Electric pink keywords &amp; borders (#ff0062)</li>
+      <li>Neon yellow strings (#eeff00)</li>
+      <li>Warm orange numbers &amp; constants (#ff7e34)</li>
+      <li>Full editor color scheme included</li>
+    </ul>
+    <p><a href="https://github.com/pawelborkar/jellyfish-theme">GitHub</a></p>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <ul>
+      <li>1.0.0 — Initial JetBrains release</li>
+    </ul>
+  ]]></change-notes>
+
+  <idea-version since-build="232" until-build="251.*"/>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider
+        id="com.pawelborkar.jellyfish.provider"
+        path="/themes/JellyFish.theme.json"/>
+  </extensions>
+</idea-plugin>

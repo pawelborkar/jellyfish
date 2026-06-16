@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <defs>
+    <radialGradient id="bodyGrad" cx="50%" cy="40%" r="55%">
+      <stop offset="0%"   stop-color="#00ffff" stop-opacity="0.9"/>
+      <stop offset="60%"  stop-color="#ff0080" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#00002c" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="35%" r="50%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#00ffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="40" height="40" rx="8" fill="#00002c"/>
+
+  <!-- Bell / dome -->
+  <ellipse cx="20" cy="17" rx="13" ry="11" fill="url(#bodyGrad)"/>
+  <!-- Highlight sheen -->
+  <ellipse cx="17" cy="13" rx="6" ry="4" fill="url(#glowGrad)"/>
+  <!-- Bell base rim -->
+  <path d="M7 17 Q20 22 33 17" stroke="#00ffff" stroke-width="1" fill="none" opacity="0.7"/>
+
+  <!-- Tentacles -->
+  <path d="M11 20 Q9 27 11 34"  stroke="#ff0080" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M14 21 Q11 28 13 35" stroke="#00ffff" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M17 22 Q15 29 17 36" stroke="#ffd900" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M20 22 Q20 30 20 37" stroke="#ff0080" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M23 22 Q25 29 23 36" stroke="#00ffff" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M26 21 Q29 28 27 35" stroke="#ffd900" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M29 20 Q31 27 29 34" stroke="#ff0080" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Eye dots -->
+  <circle cx="16" cy="15" r="1.2" fill="#00002c" opacity="0.8"/>
+  <circle cx="24" cy="15" r="1.2" fill="#00002c" opacity="0.8"/>
+  <circle cx="16.4" cy="14.6" r="0.4" fill="#ffffff" opacity="0.9"/>
+  <circle cx="24.4" cy="14.6" r="0.4" fill="#ffffff" opacity="0.9"/>
+</svg>
