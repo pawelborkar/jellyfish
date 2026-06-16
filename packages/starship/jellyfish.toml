@@ -1,0 +1,55 @@
+# JellyFish Starship Prompt
+# Author: Pawel Borkar
+# Repository: https://github.com/pawelborkar/vscode-jellyfish
+# Installation: copy to ~/.config/starship.toml
+# Or apply as preset: starship preset jellyfish -o ~/.config/starship.toml
+
+[character]
+success_symbol = "[❯](bold #00ffff)"
+error_symbol   = "[❯](bold #ff0000)"
+vimcmd_symbol  = "[❮](bold #ffd900)"
+
+[directory]
+style             = "bold #ff0080"
+truncation_length = 3
+truncate_to_repo  = true
+
+[git_branch]
+symbol = " "
+style  = "bold #ffd900"
+
+[git_status]
+style     = "#00ffff"
+ahead     = "⇡${count}"
+behind    = "⇣${count}"
+diverged  = "⇕⇡${ahead_count}⇣${behind_count}"
+modified  = "!${count}"
+untracked = "?${count}"
+staged    = "+${count}"
+deleted   = "✘${count}"
+
+[nodejs]
+symbol = " "
+style  = "bold #00ff55"
+
+[python]
+symbol = " "
+style  = "bold #ffd900"
+
+[rust]
+symbol = " "
+style  = "bold #ff7e34"
+
+[golang]
+symbol = " "
+style  = "bold #00ffff"
+
+[cmd_duration]
+style    = "#9b9b9b"
+min_time = 2000
+format   = "took [$duration]($style) "
+
+[time]
+disabled = false
+style    = "#9b9b9b"
+format   = "\[[$time]($style)\] "
